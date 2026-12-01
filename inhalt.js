@@ -40,9 +40,9 @@ const INHALT = {
   // ---------- REFERENZEN ----------
   referenzen: [
     "Festungsflimmern Würzburg",
-    "Kunst-Nacht-Markt Hammelburg",
-    "Ponyhof Frankfurt",
     "Theater Chambinzky Würzburg",
+    "Ponyhof Frankfurt",
+    "Kunst-Nacht-Markt Hammelburg",
   ],
 
   // ---------- KONTAKT ----------

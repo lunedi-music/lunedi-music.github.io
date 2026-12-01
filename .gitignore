@@ -2,3 +2,6 @@
 Thumbs.db
 desktop.ini
 ~$*
+
+# Lokales Hilfsskript, nicht veröffentlichen
+veroeffentlichen.cmd
