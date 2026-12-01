@@ -28,9 +28,9 @@ const INHALT = {
   // (youtube.com/watch?v=..., youtu.be/..., oder Shorts – alles geht).
   videos: [
     { titel: "Live-Video",              link: "" },
-    { titel: "Musikvideo / Release",    link: "" },
-    { titel: "Live-Session / Akustik",  link: "" },
-    { titel: "Live-Clip",               link: "" },
+    { titel: "Live-Video",    		link: "" },
+    { titel: "Live-Video",  		link: "" },
+    { titel: "Live-Video",              link: "" },
   ],
 
   // ---------- RELEASES (optional) ----------
