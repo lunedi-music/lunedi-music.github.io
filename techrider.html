@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lunedì – Tech Rider</title>
+<link rel="icon" href="img/lunedi-logo-400.png">
+<link rel="stylesheet" href="techrider.css">
+<style>
+  :root{
+    --blau:#302783; --orange:#F8AF15; --pink:#E5007D; --rosa:#EC6EA6;
+    --nacht:#1f1a5c; --tief:#151140;
+    --papier:#f4f2f7; --text:#1b1640; --grau:#6c6884; --linie:#e6e2ec;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:"Segoe UI","Helvetica Neue",Helvetica,Arial,system-ui,sans-serif;color:var(--text);background:#e9e6ef;line-height:1.45;-webkit-font-smoothing:antialiased}
+  a{color:inherit}
+  .leiste{max-width:297mm;margin:18px auto 0;display:flex;gap:10px;justify-content:flex-end}
+  .leiste button,.leiste a{font:inherit;font-weight:700;font-size:.85rem;padding:9px 16px;border-radius:999px;border:0;cursor:pointer;background:var(--tief);color:#fff;text-decoration:none}
+  .leiste a{background:#fff;color:var(--tief)}
+
+  .blatt{width:297mm;min-height:210mm;margin:14px auto 30px;background:#fff;padding:8mm 10mm;display:grid;grid-template-columns:1fr 1fr;gap:7mm;box-shadow:0 10px 40px rgba(21,17,64,.15)}
+  .spalte{display:flex;flex-direction:column;gap:3.2mm;min-width:0}
+
+  .kopf{display:flex;align-items:center;gap:5mm}
+  .kopf img{width:21mm;height:21mm;border-radius:4mm}
+  .kopf h1{font-size:30pt;font-weight:900;line-height:.95;letter-spacing:-.01em;color:var(--tief)}
+  .kopf p{margin-top:1.8mm;font-size:8.5pt;letter-spacing:.22em;text-transform:uppercase;font-weight:600}
+  .kopf p::after{content:"";display:block;width:10mm;height:2px;background:var(--pink);margin-top:1.5mm;border-radius:2px}
+
+  /* kompaktere Bausteine für das Blatt */
+  .tr-box{padding:3mm 4.5mm;border-radius:3mm}
+  .tr-box > h3{font-size:9pt;margin-bottom:2.2mm}
+  .tr-box > h3::after{margin-top:1mm;width:8mm;height:2px}
+  .kopf-info{margin-left:auto}
+  .kopf-info .tr-bandinfo{gap:.8mm}
+  .kopf-info .tr-bandinfo > div{font-size:8pt;grid-template-columns:4.5mm auto;gap:1.5mm}
+  .kopf-info .tr-bandinfo .k{display:none}
+  .tr-strom{flex-wrap:nowrap;gap:1.5mm}
+  .tr-strom > div{font-size:7.3pt!important;padding:1.2mm 2mm!important;white-space:nowrap}
+  .tr-strom .ic{width:3mm!important;height:3mm!important}
+  .tr-tabelle{line-height:1.25}
+  .kopf p{white-space:nowrap;font-size:7.8pt!important;letter-spacing:.18em!important}
+  .blatt{padding:7mm 10mm!important}
+  .spalte{gap:2.8mm!important}
+  .tr-notizen{flex-wrap:nowrap!important;gap:4mm!important}
+  .tr-notizen > div{font-size:7.4pt!important;white-space:nowrap}
+  .tr-mon .tr-text.klein{margin-top:1.5mm}
+  .tr .ic{width:4mm;height:4mm}
+  .tr-text{font-size:8.5pt;margin-bottom:2.5mm}
+  .tr-text.klein{font-size:8pt;margin:2mm 0 1mm}
+  .tr-buehne{padding:3mm 3mm 0}
+  .tr-symbole{height:10mm}
+  .tr-sym{width:8mm;height:8mm}
+  .tr-sym.s-drumset{width:14mm;height:11mm}
+  .tr-sym.s-amp{width:9mm;height:9mm}
+  .tr-sym.s-pedalboard{width:7mm;height:7mm}
+  .tr-posname{font-size:8pt;margin-top:1.2mm}
+  .tr-posgeraet{font-size:6.5pt}
+  .tr-linie{margin:2.2mm 8% 2.5mm}
+  .tr-publikum{margin:3mm -3mm 0}
+  .tr-publikum span{font-size:6.5pt;padding:1mm 3mm 1mm 4mm}
+  .tr-strom{gap:2mm}
+  .tr-strom > div{font-size:8pt;padding:1.5mm 2.5mm;border-radius:2mm}
+  .tr-tabelle{font-size:8pt}
+  .tr-tabelle th{font-size:6.5pt;padding:1.4mm 2.5mm}
+  .tr-tabelle td{padding:.45mm 2.5mm}
+  .tr-tabelle td:first-child,.tr-tabelle th:first-child{width:10mm}
+  .tr-liste li{font-size:8pt;padding:.3mm 0 .3mm 3.6mm}
+  .tr-liste li::before{top:2mm;width:1.6mm;height:1.6mm}
+  .tr-unter{font-size:7.5pt;margin-bottom:1.2mm;gap:1.5mm}
+  .tr-mon{gap:4mm}
+  .tr-mon > div + div,.tr-back > div + div{padding-left:4mm}
+  .tr-mixe{padding:2mm 3mm;margin-top:2.5mm;border-radius:2mm}
+  .tr-mixkopf{font-size:6.8pt;margin-bottom:1mm}
+  .tr-mix{font-size:7.8pt;grid-template-columns:11mm 1fr}
+  .tr-back{gap:4mm}
+  .tr-notizen{gap:2mm 8mm}
+  .tr-notizen > div{font-size:8.5pt;gap:2mm}
+  .unten{display:grid;grid-template-columns:1.15fr 1fr;gap:4.5mm}
+  .fuss{font-size:7pt;color:var(--grau);text-align:right;margin-top:auto}
+
+  @page{size:A4 landscape;margin:0}
+  @media print{
+    *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+    body{background:#fff}
+    .leiste{display:none}
+    .blatt{margin:0;box-shadow:none;height:210mm;overflow:hidden}
+  }
+  @media screen and (max-width:1150px){
+    .blatt{width:auto;min-height:0;margin:14px;grid-template-columns:1fr;padding:22px}
+    .unten{grid-template-columns:1fr}
+    .leiste{margin:14px 14px 0}
+  }
+</style>
+</head>
+<body>
+<div class="leiste"><a href="index.html#technik">← Zur Pressemappe</a><button onclick="window.print()">Drucken / Als PDF speichern</button></div>
+
+<main class="blatt tr">
+  <div class="spalte">
+    <div class="kopf">
+      <img src="img/lunedi-logo-1600.png" alt="Lunedì Logo">
+      <div><h1>Lunedì</h1><p id="untertitel"></p></div>
+      <div class="kopf-info" id="bandinfo"></div>
+    </div>
+    <div class="tr-box"><h3>Stage Plot</h3><div id="stage"></div></div>
+    <div class="tr-box"><h3>Power</h3><div id="strom"></div></div>
+    <div class="tr-box"><h3>Backline</h3><div id="backline"></div></div>
+  </div>
+  <div class="spalte">
+    <div class="tr-box"><h3>Input List</h3><div id="inputs"></div></div>
+    <div class="tr-box"><h3>Monitoring</h3><div id="monitor"></div></div>
+    <div class="tr-box"><h3>Notes</h3><div id="notes"></div></div>
+  </div>
+</main>
+
+<script src="inhalt.js"></script>
+<script src="techrider.js"></script>
+<script>
+  const T = (typeof INHALT !== 'undefined' && INHALT.techRider) || {};
+  const set = (id, html) => { document.getElementById(id).innerHTML = html; };
+  document.getElementById('untertitel').textContent = T.untertitel || '';
+  set('bandinfo', TR.bandInfo(T));
+  set('stage', TR.stagePlot(T));
+  set('strom', TR.strom(T));
+  set('inputs', TR.inputs(T));
+  set('monitor', TR.monitoring(T));
+  set('backline', TR.backline(T));
+  set('notes', TR.notizen(T));
+</script>
+</body>
+</html>
