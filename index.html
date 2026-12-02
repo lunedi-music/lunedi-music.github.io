@@ -139,6 +139,8 @@
   .dl{display:inline-flex;align-items:center;gap:10px;padding:14px 20px;border-radius:12px;background:var(--tief);color:#fff;text-decoration:none;font-weight:700;font-size:.92rem}
   .dl:hover{background:var(--blau)}
   .dl small{font-weight:500;opacity:.65}
+  button.dl{border:0;cursor:pointer;font-family:inherit}
+  button.dl.ok{background:var(--pink)}
 
   /* ---------- Technik ---------- */
   #technik{background:var(--papier)}
@@ -346,7 +348,7 @@
         <p>Lunedì stehen für ehrlichen Indie-/Pop-Rock ohne Umwege – handgemacht, energiegeladen und mit Songs, die im Kopf bleiben.</p>
         <div class="tags"><span class="tag">Indie</span><span class="tag">Pop-Rock</span><span class="tag">Gitarrenmusik</span><span class="tag">Live-Band</span></div>
         <p class="ffo"><b>For fans of:</b> melodischer Indie, moderne Rock-Acts, eingängige Live-Energie</p>
-        <div class="downloads nur-web"><a class="dl" href="downloads/Lunedi_Pressetext.pdf" target="_blank">↓ Pressetext <small>PDF</small></a></div>
+        <div class="downloads nur-web"><button type="button" class="dl" id="text-kopieren">⧉ Pressetext kopieren</button></div>
       </div>
     </div>
   </div>
@@ -389,7 +391,6 @@
       <div class="pf"><img src="img/pyjama-12.jpg" alt="Live-Foto 4"><div class="unter"><span>Live · Foto: Mützel</span><a href="downloads/pressefotos/Lunedi_Live_4_Foto_Muetzel.jpg" download>↓ Download</a></div></div>
     </div>
     <div class="downloads">
-      <a class="dl" href="downloads/Lunedi_Pressetext.pdf" target="_blank">↓ Pressetext <small>PDF</small></a>
       <a class="dl" href="downloads/Lunedi_Logo.pdf" target="_blank">↓ Logo <small>PDF</small></a>
       <a class="dl" href="downloads/Lunedi_Logo.png" download>↓ Logo <small>PNG</small></a>
       <a class="dl" href="downloads/Lunedi_Tech_Rider.pdf" target="_blank">↓ Tech Rider <small>PDF</small></a>
@@ -544,6 +545,29 @@
   document.querySelectorAll('.galerie img, .pf img, .bio .foto img').forEach(img => img.addEventListener('click', () => { lbImg.src = img.src; lbImg.alt = img.alt; lb.classList.add('auf'); }));
   lb.addEventListener('click', () => lb.classList.remove('auf'));
   document.addEventListener('keydown', e => { if (e.key === 'Escape') lb.classList.remove('auf'); });
+
+  // --- Pressetext in die Zwischenablage kopieren ---
+  const kopierBtn = $('#text-kopieren');
+  if (kopierBtn) {
+    const label = kopierBtn.textContent;
+    kopierBtn.addEventListener('click', async () => {
+      const box = kopierBtn.closest('.text');
+      const text = [...box.querySelectorAll('h2, p:not(.kicker)')]
+        .map(e => e.innerText.trim()).filter(Boolean).join('\n\n');
+      let ok = false;
+      try { await navigator.clipboard.writeText(text); ok = true; }
+      catch (e) {
+        const ta = document.createElement('textarea');
+        ta.value = text; ta.style.position = 'fixed'; ta.style.opacity = '0';
+        document.body.appendChild(ta); ta.select();
+        try { ok = document.execCommand('copy'); } catch (e2) {}
+        ta.remove();
+      }
+      kopierBtn.textContent = ok ? '✓ Kopiert' : 'Kopieren nicht möglich';
+      kopierBtn.classList.toggle('ok', ok);
+      setTimeout(() => { kopierBtn.textContent = label; kopierBtn.classList.remove('ok'); }, 2200);
+    });
+  }
 })();
 </script>
 </body>
