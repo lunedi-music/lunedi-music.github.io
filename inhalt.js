@@ -11,16 +11,23 @@ const INHALT = {
   // -> wird automatisch als Player eingebettet.
   spotify: "https://open.spotify.com/artist/5McYGGGrottjRIGhBmKCHA?si=lUg1k8WKRtmvh5-WdKwoRA",
 
-  // Weitere Plattformen (leer lassen = Platzhalter)
+  // Plattformen – erscheinen auf der Seite in zwei Gruppen:
+  //   MUSIC:   Spotify, Apple Music, Amazon Music, Deezer, TIDAL, SoundCloud
+  //   SOCIALS: Instagram, TikTok, Linktree
+  // Leer lassen ("") = Kachel "Link folgt". Zeile löschen = Kachel verschwindet ganz.
+  // (Möglich wären auch noch  youtube: "..."  und  bandcamp: "..." )
   links: {
-    instagram:  "https://www.instagram.com/lunedi.band/",
-    linktree:   "https://linktr.ee/lunedi.band",
-    spotify:    "https://open.spotify.com/intl-de/artist/5McYGGGrottjRIGhBmKCHA?si=lUg1k8WKRtmvh5-WdKwoRA",   // gleicher Link wie oben reicht
-    youtube:    "",   // Kanal-Link
-    appleMusic: "",
-    soundcloud: "https://soundcloud.com/lunedi-808391951?utm_source=clipboard&utm_medium=text&utm_campaign=social_sharing",
-    tiktok:     "",
-    bandcamp:   "",
+    // --- Music ---
+    spotify:     "https://open.spotify.com/intl-de/artist/5McYGGGrottjRIGhBmKCHA?si=lUg1k8WKRtmvh5-WdKwoRA",
+    appleMusic:  "https://music.apple.com/us/artist/luned%C3%AC/1530740604",
+    amazonMusic: "https://amazon.com/music/player/albums/B0H72WBVNN?marketplaceId=ATVPDKIKX0DER&musicTerritory=US&ref=dm_sh_dVelHWCcqyPBrYHIdPGRYbDBp",
+    deezer:      "https://www.deezer.com/us/album/1018296121",
+    tidal:       "https://tidal.com/album/538823999/u",
+    soundcloud:  "https://soundcloud.com/lunedi-808391951?utm_source=clipboard&utm_medium=text&utm_campaign=social_sharing",
+    // --- Socials ---
+    instagram:   "https://www.instagram.com/lunedi.band/",
+    tiktok:      "",
+    linktree:    "https://linktr.ee/lunedi.band",
   },
 
   // ---------- VIDEOS ----------

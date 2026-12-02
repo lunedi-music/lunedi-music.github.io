@@ -89,6 +89,7 @@
   .player iframe{width:100%;height:380px;border:0;border-radius:var(--radius)}
   .player .platzhalter{height:380px}
   .plattformen{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .plattformen + h3{margin-top:30px}
   .plattform{display:flex;align-items:center;gap:12px;padding:14px 16px;border-radius:12px;background:var(--papier);text-decoration:none;font-weight:700;border:1px solid var(--linie);transition:border-color .15s,transform .15s}
   a.plattform:hover{border-color:var(--pink);transform:translateY(-2px)}
   .plattform svg{width:22px;height:22px;flex:none}
@@ -319,8 +320,7 @@
     <div class="musik">
       <div class="player" id="player"></div>
       <div>
-        <h3>Plattformen &amp; Socials</h3>
-        <div class="plattformen" id="plattformen"></div>
+        <div id="plattformen"></div>
         <div class="releases" id="releases"></div>
       </div>
     </div>
@@ -466,8 +466,11 @@
     soundcloud:'<svg viewBox="0 0 24 24" fill="#FF5500"><path d="M1 14.5l.4 2.3L1 19c0 .2-.2.2-.2 0l-.4-2.2.4-2.3c0-.2.2-.2.2 0zm2-1.3l.5 3.6-.5 3.5c0 .2-.3.2-.3 0l-.4-3.5.4-3.6c0-.2.3-.2.3 0zm2-.6l.4 4.2-.4 4c0 .3-.4.3-.4 0l-.4-4 .4-4.2c0-.3.4-.3.4 0zm2-.4l.4 4.6-.4 4.2c0 .3-.5.3-.5 0L6 16.8l.5-4.6c0-.3.5-.3.5 0zm2-1l.4 5.6-.4 4.4c0 .3-.5.3-.5 0l-.4-4.4.4-5.6c0-.4.5-.4.5 0zm2-2.6l.4 8.2-.4 4.4c0 .4-.6.4-.6 0l-.3-4.4.3-8.2c0-.4.6-.4.6 0zm1.4-1.3c.2-.1.4-.1.6-.1a6.2 6.2 0 016 5.2 3.6 3.6 0 11.9 7.1h-8.5c-.3 0-.6-.3-.6-.6V7.9c0-.3.2-.6.6-.7z"/></svg>',
     tiktok:'<svg viewBox="0 0 24 24" fill="#111"><path d="M16.6 0h-3.9v15.8a3.3 3.3 0 11-3.3-3.3c.3 0 .7 0 1 .1v-4a7.3 7.3 0 106.2 7.2V7.8a9 9 0 005.4 1.8v-4A5.4 5.4 0 0116.6 0z"/></svg>',
     bandcamp:'<svg viewBox="0 0 24 24" fill="#1DA0C3"><path d="M0 18.8l7.4-13.6H24l-7.4 13.6z"/></svg>',
+    amazonMusic:'<svg viewBox="0 0 24 24" fill="none" stroke="#25D1DA" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4.5v8.2a2.3 2.3 0 11-2-2.3"/><path d="M9 4.5l7-1.5v7.2a2.3 2.3 0 11-2-2.3"/><path d="M3 16.5c5.2 3.6 12.8 3.6 18 0"/><path d="M18.2 15.6l2.8.9-.6 2.9"/></svg>',
+    deezer:'<svg viewBox="0 0 24 24" fill="#A238FF"><rect x="0" y="17" width="4.2" height="3" rx=".6"/><rect x="4.9" y="17" width="4.2" height="3" rx=".6"/><rect x="4.9" y="13" width="4.2" height="3" rx=".6"/><rect x="9.8" y="17" width="4.2" height="3" rx=".6"/><rect x="9.8" y="13" width="4.2" height="3" rx=".6"/><rect x="9.8" y="9" width="4.2" height="3" rx=".6"/><rect x="14.7" y="17" width="4.2" height="3" rx=".6"/><rect x="14.7" y="13" width="4.2" height="3" rx=".6"/><rect x="14.7" y="9" width="4.2" height="3" rx=".6"/><rect x="14.7" y="5" width="4.2" height="3" rx=".6"/><rect x="19.6" y="17" width="4.2" height="3" rx=".6"/><rect x="19.6" y="13" width="4.2" height="3" rx=".6"/><rect x="19.6" y="9" width="4.2" height="3" rx=".6"/><rect x="19.6" y="5" width="4.2" height="3" rx=".6"/><rect x="19.6" y="1" width="4.2" height="3" rx=".6"/></svg>',
+    tidal:'<svg viewBox="0 0 24 24" fill="#111"><path d="M4 4.4L7.6 8 4 11.6.4 8zM12 4.4L15.6 8 12 11.6 8.4 8zM20 4.4L23.6 8 20 11.6 16.4 8zM12 12.4l3.6 3.6-3.6 3.6-3.6-3.6z"/></svg>',
   };
-  const NAMEN = {spotify:'Spotify',instagram:'Instagram',youtube:'YouTube',linktree:'Linktree',appleMusic:'Apple Music',soundcloud:'SoundCloud',tiktok:'TikTok',bandcamp:'Bandcamp'};
+  const NAMEN = {spotify:'Spotify',instagram:'Instagram',youtube:'YouTube',linktree:'Linktree',appleMusic:'Apple Music',amazonMusic:'Amazon Music',deezer:'Deezer',tidal:'TIDAL',soundcloud:'SoundCloud',tiktok:'TikTok',bandcamp:'Bandcamp'};
 
   // --- Referenzen ---
   const refs = I.referenzen || [];
@@ -496,12 +499,21 @@
   // --- Plattformen ---
   const L = Object.assign({}, I.links || {});
   if (!L.spotify && I.spotify) L.spotify = I.spotify;
-  const reihenfolge = ['spotify','instagram','youtube','linktree','appleMusic','soundcloud','tiktok','bandcamp'];
+  const GRUPPEN = [
+    ['Music',   ['spotify','appleMusic','amazonMusic','deezer','tidal','soundcloud','youtube','bandcamp']],
+    ['Socials', ['instagram','tiktok','linktree']],
+  ];
+  const reihenfolge = GRUPPEN.flatMap(g => g[1]);
   const gefuellt = reihenfolge.filter(k => L[k]);
-  const leer = reihenfolge.filter(k => !L[k] && k in L);
-  $('#plattformen').innerHTML =
-    gefuellt.map(k => `<a class="plattform" href="${esc(L[k])}" target="_blank" rel="noopener">${ICONS[k]}${NAMEN[k]}</a>`).join('') +
-    leer.map(k => `<div class="plattform leer">${ICONS[k]}<span>${NAMEN[k]}<small>Link folgt</small></span></div>`).join('');
+  const kachel = k => L[k]
+    ? `<a class="plattform" href="${esc(L[k])}" target="_blank" rel="noopener">${ICONS[k]}${NAMEN[k]}</a>`
+    : `<div class="plattform leer">${ICONS[k]}<span>${NAMEN[k]}<small>Link folgt</small></span></div>`;
+  $('#plattformen').innerHTML = GRUPPEN.map(([titel, keys]) => {
+    // nur Plattformen, die in inhalt.js stehen; gefüllte zuerst, leere als "Link folgt" dahinter
+    const da = keys.filter(k => k in L);
+    const sortiert = da.filter(k => L[k]).concat(da.filter(k => !L[k]));
+    return sortiert.length ? `<h3>${titel}</h3><div class="plattformen">${sortiert.map(kachel).join('')}</div>` : '';
+  }).join('');
 
   // --- Releases ---
   const rel = I.releases || [];
@@ -539,12 +551,12 @@
   let kz = '';
   if (K.email) kz += `<a class="kzeile" href="mailto:${esc(K.email)}?subject=Booking-Anfrage%20Lunedì">${ic.mail}<span><small>E-Mail</small>${esc(K.email)}</span></a>`;
   if (K.telefon) kz += `<a class="kzeile" href="tel:${tel}">${ic.tel}<span><small>Telefon${K.name ? ' · ' + esc(K.name) : ''}</small>${esc(K.telefon)}</span></a>`;
-  if (L.instagram) kz += `<a class="kzeile" href="${esc(L.instagram)}" target="_blank" rel="noopener">${ic.insta}<span><small>Instagram</small>@lunedi.band</span></a>`;
-  if (L.linktree) kz += `<a class="kzeile" href="${esc(L.linktree)}" target="_blank" rel="noopener">${ic.link}<span><small>Alle Links</small>linktr.ee/lunedi.band</span></a>`;
+  if (L.instagram) kz += `<a class="kzeile nur-web" href="${esc(L.instagram)}" target="_blank" rel="noopener">${ic.insta}<span><small>Instagram</small>@lunedi.band</span></a>`;
+  if (L.linktree) kz += `<a class="kzeile nur-web" href="${esc(L.linktree)}" target="_blank" rel="noopener">${ic.link}<span><small>Alle Links</small>linktr.ee/lunedi.band</span></a>`;
   $('#kontaktzeilen').innerHTML = kz;
 
   // --- Link-Liste nur für den Druck ---
-  const kurz = u => u.replace(/^https?:\/\/(www\.)?/,'').replace(/[?#].*$/,'').replace(/\/intl-\w+\//,'/').replace(/\/$/,'');
+  const kurz = u => { let k = u.replace(/^https?:\/\/(www\.)?/,'').replace(/[?#].*$/,'').replace(/\/intl-\w+\//,'/').replace(/\/$/,''); try { k = decodeURI(k); } catch (e) {} return k; };
   let dl = gefuellt.map(k => `<div><b>${NAMEN[k]}:</b> ${esc(kurz(L[k]))}</div>`);
   (I.videos||[]).filter(v => ytId(v.link)).forEach(v => dl.push(`<div><b>${esc(v.titel)}:</b> ${esc(kurz(v.link))}</div>`));
   $('#drucklinks').innerHTML = dl.join('');
