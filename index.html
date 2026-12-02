@@ -99,7 +99,11 @@
   .release span{color:var(--grau);font-size:.9rem}
 
   /* ---------- Videos ---------- */
-  .videos{display:grid;grid-template-columns:1fr 1fr;gap:28px 22px}
+  .videos{display:grid;grid-template-columns:repeat(12,1fr);gap:28px 22px}
+  /* Querformat: 2 pro Reihe, Hochkant (Shorts): 4 pro Reihe */
+  .videos .video{grid-column:span 6;min-width:0}
+  .videos .video.hoch{grid-column:span 3}
+  .video.hoch .rahmen,.video.hoch .platzhalter{aspect-ratio:9/16}
   .video video{object-fit:contain}
   .video .rahmen{aspect-ratio:16/9;border-radius:var(--radius);overflow:hidden;background:#000}
   .video .rahmen iframe,.video .rahmen video{width:100%;height:100%;border:0;display:block}
@@ -176,7 +180,8 @@
     .galerie{grid-template-columns:repeat(2,1fr);grid-auto-rows:160px}
     .galerie .gross{grid-column:span 2}
     .fakten{grid-template-columns:1fr 1fr}
-    .videos{grid-template-columns:1fr}
+    .videos .video{grid-column:span 12}
+    .videos .video.hoch{grid-column:span 6}
     nav .links{display:none}
     .hero{min-height:clamp(520px,80vh,760px)}
   }
@@ -505,11 +510,17 @@
 
   // --- Videos ---
   const ytId = url => { const m = (url||'').match(/(?:youtu\.be\/|v=|embed\/|shorts\/|live\/)([A-Za-z0-9_-]{11})/); return m ? m[1] : null; };
+  // Format: Shorts automatisch hochkant, sonst quer. Mit format: "hoch" / "quer" in inhalt.js überschreibbar.
+  // Leere Platzhalter übernehmen das Format, das bei den eingetragenen Videos überwiegt.
+  const istHoch = v => v.format ? v.format === 'hoch' : /\/shorts\//.test(v.link || '');
+  const vGefuellt = (I.videos || []).filter(v => ytId(v.link));
+  const meistHoch = vGefuellt.filter(istHoch).length > vGefuellt.length / 2;
   let vHtml = (I.videos || []).map(v => {
     const id = ytId(v.link);
+    const cls = (v.format || id ? istHoch(v) : meistHoch) ? 'video hoch' : 'video';
     return id
-      ? `<div class="video"><div class="rahmen"><iframe src="https://www.youtube-nocookie.com/embed/${id}" title="${esc(v.titel)}" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen" loading="lazy"></iframe></div><div class="titel">${esc(v.titel)}</div></div>`
-      : `<div class="video"><div class="platzhalter">${ICONS.youtube.replace('<svg','<svg class="yt-icon"')}<b>Platzhalter: ${esc(v.titel)}</b><small>YouTube-Link in <code>inhalt.js</code> eintragen</small></div><div class="titel">${esc(v.titel)}</div></div>`;
+      ? `<div class="${cls}"><div class="rahmen"><iframe src="https://www.youtube-nocookie.com/embed/${id}" title="${esc(v.titel)}" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen" referrerpolicy="strict-origin-when-cross-origin" loading="lazy"></iframe></div><div class="titel">${esc(v.titel)}</div></div>`
+      : `<div class="${cls}"><div class="platzhalter">${ICONS.youtube.replace('<svg','<svg class="yt-icon"')}<b>Platzhalter: ${esc(v.titel)}</b><small>YouTube-Link in <code>inhalt.js</code> eintragen</small></div><div class="titel">${esc(v.titel)}</div></div>`;
   }).join('');
   if (I.liveClip && I.liveClip.datei) {
     vHtml += `<div class="video"><div class="rahmen"><video src="${esc(I.liveClip.datei)}#t=0.5" controls preload="metadata" playsinline></video></div><div class="titel">${esc(I.liveClip.titel||'Live-Clip')}</div></div>`;

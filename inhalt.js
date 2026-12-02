@@ -26,10 +26,12 @@ const INHALT = {
   // ---------- VIDEOS ----------
   // Einfach den normalen YouTube-Link einfügen
   // (youtube.com/watch?v=..., youtu.be/..., oder Shorts – alles geht).
+  // Shorts erscheinen automatisch hochkant, normale Videos quer.
+  // Erzwingen geht mit z. B. { titel: "...", link: "...", format: "quer" }  (oder "hoch").
   videos: [
-    { titel: "Live-Video",              link: "" },
-    { titel: "Live-Video",    		link: "" },
-    { titel: "Live-Video",  		link: "" },
+    { titel: "Live-Video",              link: "https://youtube.com/shorts/ROgc9Ti3RuY?is=SBRHv29XoeeSZX4a" },
+    { titel: "Live-Video",              link: "https://youtube.com/shorts/JCAyFNlrg2c?is=UpZl46l16RFzo0f5" },
+    { titel: "Live-Video",              link: "https://youtube.com/shorts/nSEoD1Ge5uo?is=qfuROYGDWZEKrMJ1" },
     { titel: "Live-Video",              link: "" },
   ],
 
