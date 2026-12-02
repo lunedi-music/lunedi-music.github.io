@@ -47,11 +47,12 @@ const INHALT = {
   releases: [],
 
   // ---------- REFERENZEN ----------
+  // name = Anzeige, link = Homepage der Location (link: "" = ohne Link)
   referenzen: [
-    "Festungsflimmern Würzburg",
-    "Theater Chambinzky Würzburg",
-    "Ponyhof Frankfurt",
-    "Kunst-Nacht-Markt Hammelburg",
+    { name: "Festungsflimmern Würzburg",     link: "https://www.festungsflimmern.de/" },
+    { name: "Theater Chambinzky Würzburg",   link: "https://www.chambinzky.com/" },
+    { name: "Ponyhof Frankfurt",             link: "https://ponyhof-club.de/" },
+    { name: "Kunst-Nacht-Markt Hammelburg",  link: "https://kulturbunt.de/" },
   ],
 
   // ---------- KONTAKT ----------

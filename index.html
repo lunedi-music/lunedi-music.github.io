@@ -126,6 +126,12 @@
   .referenzen{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;margin-bottom:40px}
   .referenz{padding:22px 24px;border-radius:var(--radius);background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);font-weight:700;font-size:1.08rem;display:flex;gap:14px;align-items:center}
   .referenz::before{content:"★";color:var(--orange);font-size:1.1rem}
+  a.referenz{color:inherit;text-decoration:none;transition:border-color .15s,transform .15s,background .15s}
+  a.referenz:hover{border-color:var(--orange);background:rgba(255,255,255,.1);transform:translateY(-2px)}
+  a.referenz .pfeil{margin-left:auto;color:var(--orange);opacity:.7;font-size:1rem}
+  a.referenz:hover .pfeil{opacity:1}
+  .ref-link{color:inherit;text-decoration:none;border-bottom:1px solid currentColor;border-bottom-color:rgba(127,127,127,.4)}
+  .ref-link:hover{color:var(--pink);border-bottom-color:var(--pink)}
   .galerie{display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:220px;gap:10px}
   .galerie figure{overflow:hidden;border-radius:10px;cursor:zoom-in;position:relative}
   .galerie img{width:100%;height:100%;object-fit:cover;transition:transform .4s}
@@ -234,6 +240,8 @@
     section.nacht{border-radius:10px;padding:6mm 8mm}
     .referenzen{grid-template-columns:repeat(4,1fr)!important;gap:3mm;margin-bottom:0}
     .referenz{padding:3mm 4mm;font-size:9pt}
+    .referenz .pfeil{display:none}
+    .ref-link{border-bottom:0}
     .technik{grid-template-columns:1fr 1fr!important;gap:3mm;grid-template-areas:"k k" "backline backline" "druck druck"!important}
     .tr-a-stage,.tr-a-inputs,.tr-a-strom,.tr-a-monitor,.tr-a-notes{display:none!important}
     .tr-a-druck{display:block!important;grid-area:druck}
@@ -473,9 +481,14 @@
   const NAMEN = {spotify:'Spotify',instagram:'Instagram',youtube:'YouTube',linktree:'Linktree',appleMusic:'Apple Music',amazonMusic:'Amazon Music',deezer:'Deezer',tidal:'TIDAL',soundcloud:'SoundCloud',tiktok:'TikTok',bandcamp:'Bandcamp'};
 
   // --- Referenzen ---
-  const refs = I.referenzen || [];
-  $('#fakt-referenzen').innerHTML = refs.map(esc).join('<br>');
-  $('#referenzen').innerHTML = refs.map(r => `<div class="referenz">${esc(r)}</div>`).join('');
+  // Einträge dürfen ein Text sein oder { name, link }
+  const refs = (I.referenzen || []).map(r => typeof r === 'string' ? { name: r, link: '' } : r);
+  $('#fakt-referenzen').innerHTML = refs.map(r => r.link
+    ? `<a class="ref-link" href="${esc(r.link)}" target="_blank" rel="noopener">${esc(r.name)}</a>`
+    : esc(r.name)).join('<br>');
+  $('#referenzen').innerHTML = refs.map(r => r.link
+    ? `<a class="referenz" href="${esc(r.link)}" target="_blank" rel="noopener"><span>${esc(r.name)}</span><span class="pfeil" aria-hidden="true">↗</span></a>`
+    : `<div class="referenz">${esc(r.name)}</div>`).join('');
 
   // --- Tech Rider (Daten aus inhalt.js -> techRider) ---
   const T = I.techRider || {};
