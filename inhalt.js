@@ -29,9 +29,9 @@ const INHALT = {
   // Shorts erscheinen automatisch hochkant, normale Videos quer.
   // Erzwingen geht mit z. B. { titel: "...", link: "...", format: "quer" }  (oder "hoch").
   videos: [
-    { titel: "Live-Video",              link: "https://youtube.com/shorts/ROgc9Ti3RuY?is=SBRHv29XoeeSZX4a" },
-    { titel: "Live-Video",              link: "https://youtube.com/shorts/JCAyFNlrg2c?is=UpZl46l16RFzo0f5" },
-    { titel: "Live-Video",              link: "https://youtube.com/shorts/nSEoD1Ge5uo?is=qfuROYGDWZEKrMJ1" },
+    { titel: "Pretty Soul – Live im Chambinzky",    link: "https://youtube.com/shorts/ROgc9Ti3RuY?is=SBRHv29XoeeSZX4a" },
+    { titel: "Come Over You – Live im Chambinzky",  link: "https://youtube.com/shorts/JCAyFNlrg2c?is=UpZl46l16RFzo0f5" },
+    { titel: "If You Say So – Live im Chambinzky",  link: "https://youtube.com/shorts/nSEoD1Ge5uo?is=qfuROYGDWZEKrMJ1" },
     { titel: "Live-Video",              link: "" },
   ],
 
