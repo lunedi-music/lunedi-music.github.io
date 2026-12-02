@@ -256,78 +256,9 @@
     .druck-links{columns:2;font-size:8.5pt}
     .druck-links div{margin-bottom:2px;break-inside:avoid}
   }
-
-  /* ---------- Intro: Mond zwinkert, Vorhang öffnet sich ---------- */
-  #intro{display:none}
-  html.intro #intro{display:block;position:fixed;inset:0;z-index:9999;cursor:pointer}
-  html.intro body{overflow:hidden}
-  #intro .vorhang{position:absolute;left:0;right:0;height:50.5%;background:#302783;transition:transform .9s cubic-bezier(.75,0,.2,1)}
-  #intro .oben{top:0}
-  #intro .unten{bottom:0}
-  #intro.auf .oben{transform:translateY(-100%)}
-  #intro.auf .unten{transform:translateY(100%)}
-  #intro .intro-logo{position:absolute;left:50%;top:50%;width:min(62vmin,440px);aspect-ratio:1;transform:translate(-50%,-50%) scale(.82);opacity:0;transition:transform .8s cubic-bezier(.2,.8,.2,1),opacity .6s}
-  #intro.laeuft .intro-logo{opacity:1;transform:translate(-50%,-50%) scale(1)}
-  #intro.auf .intro-logo{opacity:0;transform:translate(-50%,-50%) scale(1.3);transition:transform .7s ease-in,opacity .35s ease-in}
-  #intro .intro-logo img,#intro .intro-logo svg{position:absolute;inset:0;width:100%;height:100%;display:block}
-  #intro .lid{transform-box:fill-box;transform-origin:50% 0;transform:scaleY(0)}
-  #intro .lidstrich{opacity:0}
-  #intro.zwinkern .lid{animation:lid .62s ease-in-out both}
-  #intro.zwinkern .lidstrich{animation:lidstrich .62s ease-in-out both}
-  @keyframes lid{0%{transform:scaleY(0)}35%,62%{transform:scaleY(1)}100%{transform:scaleY(0)}}
-  @keyframes lidstrich{0%,28%{opacity:0}36%,60%{opacity:1}70%,100%{opacity:0}}
-  @media print{#intro{display:none!important} html.intro body{overflow:visible}}
 </style>
-<script>
-  // Intro nur beim ersten Aufruf pro Browser-Sitzung, nicht bei "weniger Bewegung"
-  (function(){ try {
-    if (!sessionStorage.getItem('lunedi-intro') && !matchMedia('(prefers-reduced-motion: reduce)').matches)
-      document.documentElement.classList.add('intro');
-  } catch (e) {} })();
-</script>
 </head>
 <body>
-
-<div id="intro" aria-hidden="true">
-  <div class="vorhang oben"></div><div class="vorhang unten"></div>
-  <div class="intro-logo">
-    <img src="img/lunedi-logo-1600.png" alt="">
-    <svg viewBox="0 0 400 400">
-      <defs><clipPath id="auge-clip"><path d="M-60 0Q0-44 60 0Q0 44-60 0Z"/></clipPath></defs>
-      <g transform="translate(118.5 231) rotate(-54.3)">
-        <g clip-path="url(#auge-clip)"><rect class="lid" x="-64" y="-24" width="128" height="48" fill="#F7AF15"/></g>
-        <path class="lidstrich" d="M-46 3Q0 19 46 3" fill="none" stroke="#302783" stroke-width="7" stroke-linecap="round"/>
-      </g>
-    </svg>
-  </div>
-</div>
-<script>
-  (function(){
-    const html = document.documentElement, el = document.getElementById('intro');
-    if (!html.classList.contains('intro')) { el.remove(); return; }
-    try { sessionStorage.setItem('lunedi-intro', '1'); } catch (e) {}
-    const timer = [];
-    let fertig = false;
-    const ende = () => {
-      if (fertig) return; fertig = true;
-      timer.forEach(clearTimeout);
-      el.classList.add('laeuft', 'auf');
-      setTimeout(() => { html.classList.remove('intro'); el.remove(); }, 950);
-    };
-    const start = () => {
-      if (fertig || el.classList.contains('laeuft')) return;
-      el.classList.add('laeuft');
-      timer.push(setTimeout(() => el.classList.add('zwinkern'), 950));
-      timer.push(setTimeout(ende, 2000));
-    };
-    const img = el.querySelector('img');
-    if (img.complete && img.naturalWidth) start();
-    else { img.addEventListener('load', start); img.addEventListener('error', ende); }
-    timer.push(setTimeout(() => { if (!el.classList.contains('laeuft')) ende(); }, 2500));
-    el.addEventListener('click', ende);
-    document.addEventListener('keydown', ende, { once: true });
-  })();
-</script>
 
 <nav>
   <div class="wrap">
