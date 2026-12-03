@@ -39,7 +39,7 @@ const INHALT = {
     { titel: "Pretty Soul – Live im Chambinzky",    link: "https://youtube.com/shorts/ROgc9Ti3RuY?is=SBRHv29XoeeSZX4a" },
     { titel: "Come Over You – Live im Chambinzky",  link: "https://youtube.com/shorts/JCAyFNlrg2c?is=UpZl46l16RFzo0f5" },
     { titel: "If You Say So – Live im Chambinzky",  link: "https://youtube.com/shorts/nSEoD1Ge5uo?is=qfuROYGDWZEKrMJ1" },
-    { titel: "Live-Video",              link: "" },
+    { titel: "Iris (Goo Goo Dolls Cover) – Live beim Festungsflimmern", link: "https://youtube.com/shorts/uzAiGzrYCFU?is=z2FfciVtzuZLoJu8" },
   ],
 
   // ---------- RELEASES (optional) ----------
