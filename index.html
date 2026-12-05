@@ -280,33 +280,28 @@
   /* ---------- Intro: Mond im Sternenhimmel bläst Kaugummiblase, sie platzt über die ganze Seite (einmal pro Besuch) ---------- */
   #intro{display:none}
   .mit-intro #intro{display:flex;position:fixed;inset:0;z-index:9999;align-items:center;justify-content:center;pointer-events:none;overflow:hidden;
-    animation:intro-weg 0s linear 2.4s forwards}
+    animation:intro-weg 0s linear 1.85s forwards}
   .i-himmel,.i-knall{position:absolute;inset:0}
   .i-himmel{background:radial-gradient(ellipse at 50% 45%,#2a2378 0%,var(--tief) 72%)}
-  .mit-intro .i-himmel{animation:i-aus .55s cubic-bezier(.4,0,.2,1) 1.5s forwards}
+  .mit-intro .i-himmel{animation:i-aus .55s cubic-bezier(.4,0,.2,1) 1s forwards}
   .i-st{position:absolute;color:#fff;opacity:.85;animation:i-funkel var(--t) ease-in-out var(--d) infinite alternate}
   .i-st svg{display:block;width:100%;height:100%}
   .i-svg{position:relative;width:min(760px,94vw);max-height:90vh;overflow:visible}
-  .mit-intro .i-svg{animation:i-auf .3s cubic-bezier(.2,.7,.2,1) both, i-ab .3s cubic-bezier(.4,0,1,1) 1.5s forwards}
-  .mit-intro .i-blase{animation:i-blase 1.5s cubic-bezier(.45,0,.55,1) both}
-  .mit-intro .i-spirale{animation:i-dreh 1.5s linear both}
-  .mit-intro .i-auge{transform-box:fill-box;transform-origin:center;animation:i-zu .1s ease-in 1.43s forwards}
-  .mit-intro .i-puff{opacity:0;animation:i-puff .65s cubic-bezier(.1,.7,.3,1) 1.46s forwards}
+  .mit-intro .i-svg{animation:i-auf .3s cubic-bezier(.2,.7,.2,1) both, i-ab .3s cubic-bezier(.4,0,1,1) 1s forwards}
+  .mit-intro .i-blase{animation:i-blase 1s cubic-bezier(.3,0,.7,1) both}
+  .mit-intro .i-spirale{animation:i-dreh 1s linear both}
+  .mit-intro .i-auge{transform-box:fill-box;transform-origin:center;animation:i-zu .1s ease-in .93s forwards}
+  .mit-intro .i-puff{opacity:0;animation:i-puff .65s cubic-bezier(.1,.7,.3,1) .96s forwards}
   .i-f{position:absolute;width:var(--s);height:var(--s);margin:calc(var(--s) / -2) 0 0 calc(var(--s) / -2);background:var(--c);clip-path:var(--k);opacity:0;
-    animation:i-flug .85s cubic-bezier(.08,.7,.3,1) calc(1.46s + var(--d)) forwards}
+    animation:i-flug .85s cubic-bezier(.08,.7,.3,1) calc(.96s + var(--d)) forwards}
   .i-blitz,.i-welle{position:absolute;width:40px;height:40px;margin:-20px 0 0 -20px;border-radius:50%;opacity:0}
-  .i-blitz{background:radial-gradient(circle,rgba(249,179,210,.9) 0 30%,rgba(237,110,167,0) 70%);animation:i-blitz .55s cubic-bezier(.1,.7,.3,1) 1.45s forwards}
-  .i-welle{border:2px solid rgba(255,255,255,.7);animation:i-welle .6s cubic-bezier(.1,.7,.3,1) 1.45s forwards}
-  .mit-intro .hero .wrap{animation:intro-hero .7s cubic-bezier(.2,.7,.2,1) 1.75s both}
+  .i-blitz{background:radial-gradient(circle,rgba(249,179,210,.9) 0 30%,rgba(237,110,167,0) 70%);animation:i-blitz .55s cubic-bezier(.1,.7,.3,1) .95s forwards}
+  .i-welle{border:2px solid rgba(255,255,255,.7);animation:i-welle .6s cubic-bezier(.1,.7,.3,1) .95s forwards}
+  .mit-intro .hero .wrap{animation:intro-hero .7s cubic-bezier(.2,.7,.2,1) 1.2s both}
   @keyframes i-auf{from{opacity:0;transform:scale(.94)}to{opacity:1;transform:none}}
   @keyframes i-ab{to{opacity:0;transform:scale(.9)}}
   @keyframes i-aus{to{opacity:0}}
-  @keyframes i-blase{
-    0%,8%{transform:scale(.2)}
-    26%{transform:scale(.44,.41)} 32%{transform:scale(.4,.42)}
-    54%{transform:scale(.72,.69)} 60%{transform:scale(.67,.7)}
-    86%{transform:scale(1.03,.99)} 92%{transform:scale(.99,1.03);opacity:1}
-    96%{transform:scale(1.07);opacity:1} 100%{transform:scale(1.13);opacity:0}}
+  @keyframes i-blase{0%{transform:scale(.2)}93%{transform:scale(1);opacity:1}100%{transform:scale(1.1);opacity:0}}
   @keyframes i-dreh{to{transform:rotate(220deg)}}
   @keyframes i-zu{to{transform:scaleY(.08)}}
   @keyframes i-puff{0%{opacity:.95;transform:scale(.3)}100%{opacity:0;transform:scale(1.5) translateY(-30px)}}
