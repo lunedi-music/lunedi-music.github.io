@@ -389,6 +389,17 @@
         ';--x:' + Math.round(Math.cos(w) * d) + 'px;--y:' + Math.round(Math.sin(w) * d + weit * 0.08) + 'px;--r:' + r + 'deg;--d:' + ((j % 4) * 0.015) + 's"></div>';
     }
     knall.innerHTML = k;
+    // Position kurz vor dem Platzen nochmal von der echten Blase nehmen
+    // (beim ersten Messen ist das Layout auf dem Desktop evtl. noch nicht fertig -> sonst Knall oben links)
+    var setzen = function () {
+      var r = mitte.getBoundingClientRect();
+      if (!r.width && !r.height && !r.left && !r.top) return;
+      var nx = r.left + r.width / 2, ny = r.top + r.height / 2;
+      for (var c = knall.firstChild; c; c = c.nextSibling) { c.style.left = nx + 'px'; c.style.top = ny + 'px'; }
+    };
+    requestAnimationFrame(setzen);
+    window.addEventListener('load', setzen);
+    setTimeout(setzen, 1300);
   })();
 </script>
 
