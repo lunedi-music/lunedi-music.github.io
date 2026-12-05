@@ -100,10 +100,17 @@
   .release span{color:var(--grau);font-size:.9rem}
 
   /* ---------- Videos ---------- */
-  .videos{display:grid;grid-template-columns:repeat(12,1fr);gap:28px 22px}
-  /* Querformat: 2 pro Reihe, Hochkant (Shorts): 4 pro Reihe */
-  .videos .video{grid-column:span 6;min-width:0}
-  .videos .video.hoch{grid-column:span 3}
+  /* Eine Leiste nebeneinander, seitwärts wischen/scrollen (mit Einrasten) */
+  .videos{display:flex;gap:22px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;overscroll-behavior-x:contain;padding-bottom:14px;scrollbar-width:thin;scrollbar-color:var(--pink) rgba(255,255,255,.12)}
+  .videos::-webkit-scrollbar{height:6px}
+  .videos::-webkit-scrollbar-track{background:rgba(255,255,255,.12);border-radius:3px}
+  .videos::-webkit-scrollbar-thumb{background:var(--pink);border-radius:3px}
+  .videos .video{flex:0 0 min(520px,85%);min-width:0;scroll-snap-align:start}
+  .videos .video.hoch{flex-basis:calc((100% - 66px) / 4.3)}
+  .video-pfeile{display:flex;gap:10px;margin-top:6px;justify-content:flex-end}
+  .video-pfeile button{width:44px;height:44px;border-radius:50%;border:2px solid rgba(255,255,255,.35);background:transparent;color:#fff;font-size:1.3rem;line-height:1;cursor:pointer;transition:.2s}
+  .video-pfeile button:hover:not(:disabled){background:var(--pink);border-color:var(--pink)}
+  .video-pfeile button:disabled{opacity:.3;cursor:default}
   .video.hoch .rahmen,.video.hoch .platzhalter{aspect-ratio:9/16}
   .video video{object-fit:contain}
   .video .rahmen{aspect-ratio:16/9;border-radius:var(--radius);overflow:hidden;background:#000}
@@ -189,8 +196,10 @@
     .galerie{grid-template-columns:repeat(2,1fr);grid-auto-rows:160px}
     .galerie .gross{grid-column:span 2}
     .fakten{grid-template-columns:1fr 1fr}
-    .videos .video{grid-column:span 12}
-    .videos .video.hoch{grid-column:span 6}
+    .videos{gap:14px}
+    .videos .video{flex-basis:85%}
+    .videos .video.hoch{flex-basis:calc((100% - 14px) / 1.75)}
+    .video-pfeile{display:none}
     nav .links{display:none}
     .hero{min-height:clamp(520px,80vh,760px)}
   }
@@ -345,6 +354,7 @@
       <p>So klingen und wirken wir live.</p>
     </div>
     <div class="videos" id="videoliste"></div>
+    <div class="video-pfeile"><button type="button" id="video-zurueck" aria-label="Vorherige Videos">‹</button><button type="button" id="video-weiter" aria-label="Weitere Videos">›</button></div>
   </div>
 </section>
 
@@ -554,6 +564,22 @@
     vHtml += `<div class="video"><div class="rahmen"><video src="${esc(I.liveClip.datei)}#t=0.5" controls preload="metadata" playsinline></video></div><div class="titel">${esc(I.liveClip.titel||'Live-Clip')}</div></div>`;
   }
   $('#videoliste').innerHTML = vHtml;
+  // Pfeile: eine "Seite" weiterscrollen; ausgegraut am Anfang/Ende bzw. ganz weg, wenn alles passt
+  (() => {
+    const liste = $('#videoliste'), zur = $('#video-zurueck'), wei = $('#video-weiter');
+    const schritt = d => liste.scrollBy({ left: d * liste.clientWidth * 0.9 });
+    zur.onclick = () => schritt(-1);
+    wei.onclick = () => schritt(1);
+    const pruefen = () => {
+      const max = liste.scrollWidth - liste.clientWidth;
+      zur.parentNode.style.visibility = max > 4 ? '' : 'hidden';
+      zur.disabled = liste.scrollLeft <= 4;
+      wei.disabled = liste.scrollLeft >= max - 4;
+    };
+    liste.addEventListener('scroll', pruefen, { passive: true });
+    window.addEventListener('resize', pruefen);
+    pruefen();
+  })();
 
   // --- Kontakt ---
   const K = I.kontakt || {};

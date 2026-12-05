@@ -34,12 +34,17 @@ const INHALT = {
   // Einfach den normalen YouTube-Link einfügen
   // (youtube.com/watch?v=..., youtu.be/..., oder Shorts – alles geht).
   // Shorts erscheinen automatisch hochkant, normale Videos quer.
+  // Alle Videos stehen nebeneinander in einer Leiste zum Seitwärts-Wischen/Scrollen.
   // Erzwingen geht mit z. B. { titel: "...", link: "...", format: "quer" }  (oder "hoch").
   videos: [
     { titel: "Pretty Soul – Live im Chambinzky",    link: "https://youtube.com/shorts/ROgc9Ti3RuY?is=SBRHv29XoeeSZX4a" },
     { titel: "Come Over You – Live im Chambinzky",  link: "https://youtube.com/shorts/JCAyFNlrg2c?is=UpZl46l16RFzo0f5" },
     { titel: "If You Say So – Live im Chambinzky",  link: "https://youtube.com/shorts/nSEoD1Ge5uo?is=qfuROYGDWZEKrMJ1" },
     { titel: "Iris (Goo Goo Dolls Cover) – Live beim Festungsflimmern", link: "https://youtube.com/shorts/uzAiGzrYCFU?is=z2FfciVtzuZLoJu8" },
+    { titel: "Under Water – Live beim Festungsflimmern",    link: "https://youtube.com/shorts/cPtoEsTf1nI?is=ectZ0-GB4Y8parCm" },
+    { titel: "Don't Stay – Live beim Festungsflimmern",     link: "https://youtube.com/shorts/DdoPLiUu8cU?is=GHp54JLZFeWVMMQb" },
+    { titel: "Aurelia – Live beim Festungsflimmern",        link: "https://youtube.com/shorts/r_JEVLqfvCo?is=dP_P4p-qxZBHpyAQ" },
+    { titel: "Come Over You – Live beim Festungsflimmern",  link: "https://youtube.com/shorts/CddlTegiaYc?is=8N6JCqHaWJTNm56h" },
   ],
 
   // ---------- RELEASES (optional) ----------
