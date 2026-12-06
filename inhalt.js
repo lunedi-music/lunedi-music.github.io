@@ -65,6 +65,15 @@ const INHALT = {
     { name: "Kunst-Nacht-Markt Hammelburg",  link: "https://kulturbunt.de/" },
   ],
 
+  // ---------- IMPRESSUM (Seite impressum.html) ----------
+  // Verantwortliche Person und eine Anschrift, unter der Post zugestellt werden kann (kein Postfach).
+  // E-Mail und Telefon kommen automatisch aus "kontakt" (unten).
+  impressum: {
+    name:      "",   // z. B. "Max Mustermann"
+    strasse:   "",   // z. B. "Musterstraße 1"
+    ort:       "",   // z. B. "97070 Würzburg"
+  },
+
   // ---------- KONTAKT ----------
   kontakt: {
     name:    "Philipp W.",

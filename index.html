@@ -106,6 +106,15 @@
   .musik{display:grid;grid-template-columns:1.25fr 1fr;gap:36px;align-items:start}
   .player iframe{width:100%;height:380px;border:0;border-radius:var(--radius)}
   .player .platzhalter{height:380px}
+  /* Klick-zum-Laden (YouTube/Spotify erst nach Klick) */
+  button.laden{width:100%;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:20px;border:0;cursor:pointer;text-align:center;font:inherit;color:#fff;
+    background:radial-gradient(circle at 50% 38%,rgba(229,0,125,.35),transparent 60%),linear-gradient(160deg,#2a2378,var(--tief))}
+  button.laden b{font-size:1rem}
+  button.laden small{font-size:.74rem;line-height:1.45;color:rgba(255,255,255,.68);max-width:270px}
+  button.laden small a{color:var(--rosa)}
+  .laden-icon{width:62px;height:62px;transition:transform .2s}
+  button.laden:hover .laden-icon{transform:scale(1.1)}
+  .spotify-laden{height:380px!important;border-radius:var(--radius);background:linear-gradient(160deg,#1f1f1f,#121212)!important}
   .plattformen{display:grid;grid-template-columns:1fr 1fr;gap:12px}
   .plattformen + h3{margin-top:30px}
   .plattform{display:flex;align-items:center;gap:12px;padding:14px 16px;border-radius:12px;background:var(--papier);text-decoration:none;font-weight:700;border:1px solid var(--linie);transition:border-color .15s,transform .15s}
@@ -631,7 +640,7 @@
   </div>
 </section>
 
-<footer>© <span id="jahr"></span> Lunedì · Würzburg · Fotos Kulturklub: Mützel</footer>
+<footer>© <span id="jahr"></span> Lunedì · Würzburg · Fotos Kulturklub: Mützel · <a href="impressum.html">Impressum</a> · <a href="impressum.html#datenschutz">Datenschutz</a></footer>
 
 <div class="lb" id="lb"><img alt=""></div>
 
@@ -726,9 +735,16 @@
 
   // --- Spotify-Player ---
   const sp = (I.spotify || '').match(/open\.spotify\.com\/(?:intl-\w+\/)?(artist|album|track|playlist)\/([A-Za-z0-9]+)/);
+  // Datenschutz: Der Spotify-Player wird erst nach Klick geladen
   $('#player').innerHTML = sp
-    ? `<iframe src="https://open.spotify.com/embed/${sp[1]}/${sp[2]}?utm_source=generator&theme=0" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy" title="Lunedì auf Spotify"></iframe>`
+    ? `<button type="button" class="laden spotify-laden">${ICONS.spotify.replace('<svg','<svg class="laden-icon"')}<b>Spotify-Player laden</b><small>Beim Laden werden Daten an Spotify übertragen und Cookies gesetzt. <a href="impressum.html#datenschutz">Datenschutz</a></small></button>`
     : `<div class="platzhalter">${ICONS.spotify.replace('<svg','<svg style="width:44px;height:44px;opacity:.6"')}<b>Platzhalter: Spotify-Player</b><small>In <code>inhalt.js</code> bei <code>spotify</code> den Künstler-Link eintragen</small></div>`;
+
+  if (sp) $('#player').addEventListener('click', e => {
+    const b = e.target.closest('button.laden');
+    if (!b || e.target.closest('a')) return;
+    b.outerHTML = `<iframe src="https://open.spotify.com/embed/${sp[1]}/${sp[2]}?utm_source=generator&theme=0" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" title="Lunedì auf Spotify"></iframe>`;
+  });
 
   // --- Plattformen ---
   const L = Object.assign({}, I.links || {});
@@ -764,14 +780,20 @@
   let vHtml = (I.videos || []).map(v => {
     const id = ytId(v.link);
     const cls = (v.format || id ? istHoch(v) : meistHoch) ? 'video hoch' : 'video';
+    // Datenschutz: Das YouTube-Video wird erst nach Klick geladen (vorher keine Verbindung zu Google)
     return id
-      ? `<div class="${cls}"><div class="rahmen"><iframe src="https://www.youtube-nocookie.com/embed/${id}" title="${esc(v.titel)}" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen" referrerpolicy="strict-origin-when-cross-origin" loading="lazy"></iframe></div><div class="titel">${esc(v.titel)}</div></div>`
+      ? `<div class="${cls}"><div class="rahmen"><button type="button" class="laden" data-yt="${id}" data-titel="${esc(v.titel)}">${ICONS.youtube.replace('<svg','<svg class="laden-icon"')}<b>Video abspielen</b><small>Beim Abspielen werden Daten an YouTube (Google) übertragen. <a href="impressum.html#datenschutz">Datenschutz</a></small></button></div><div class="titel">${esc(v.titel)}</div></div>`
       : `<div class="${cls}"><div class="platzhalter">${ICONS.youtube.replace('<svg','<svg class="yt-icon"')}<b>Platzhalter: ${esc(v.titel)}</b><small>YouTube-Link in <code>inhalt.js</code> eintragen</small></div><div class="titel">${esc(v.titel)}</div></div>`;
   }).join('');
   if (I.liveClip && I.liveClip.datei) {
     vHtml += `<div class="video"><div class="rahmen"><video src="${esc(I.liveClip.datei)}#t=0.5" controls preload="metadata" playsinline></video></div><div class="titel">${esc(I.liveClip.titel||'Live-Clip')}</div></div>`;
   }
   $('#videoliste').innerHTML = vHtml;
+  $('#videoliste').addEventListener('click', e => {
+    const b = e.target.closest('button.laden');
+    if (!b || e.target.closest('a')) return;
+    b.outerHTML = `<iframe src="https://www.youtube-nocookie.com/embed/${b.dataset.yt}?autoplay=1" title="${esc(b.dataset.titel)}" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture; fullscreen" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>`;
+  });
   // Pfeile: eine "Seite" weiterscrollen; ausgegraut am Anfang/Ende bzw. ganz weg, wenn alles passt
   (() => {
     const liste = $('#videoliste'), zur = $('#video-zurueck'), wei = $('#video-weiter');
