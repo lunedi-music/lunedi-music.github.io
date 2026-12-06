@@ -755,7 +755,7 @@
   $('#player').innerHTML = sp
     // Datenschutz: Player wird erst nach Zustimmung zu externen Medien geladen (siehe "Externe Medien" weiter unten)
     ? `<div class="extern extern-sp" data-src="https://open.spotify.com/embed/${sp[1]}/${sp[2]}?utm_source=generator&theme=0" data-titel="Lunedì auf Spotify"><button type="button" class="laden">${ICONS.spotify.replace('<svg','<svg class="laden-icon"')}<b>Spotify-Player anzeigen</b><small>Dabei werden Daten an Spotify übertragen. <a href="impressum.html#datenschutz">Datenschutz</a></small></button></div>`
-    : `<div class="platzhalter">${ICONS.spotify.replace('<svg','<svg style="width:44px;height:44px;opacity:.6"')}<b>Platzhalter: Spotify-Player</b><small>In <code>inhalt.js</code> bei <code>spotify</code> den Künstler-Link eintragen</small></div>`;
+    : `<div class="platzhalter">${ICONS.spotify.replace('<svg','<svg style="width:44px;height:44px;opacity:.6"')}<b>Spotify-Player</b><small>Folgt in Kürze</small></div>`;
 
   // --- Plattformen ---
   const L = Object.assign({}, I.links || {});
@@ -793,7 +793,7 @@
     const cls = (v.format || id ? istHoch(v) : meistHoch) ? 'video hoch' : 'video';
     return id
       ? `<div class="${cls}"><div class="rahmen extern" data-src="https://www.youtube-nocookie.com/embed/${id}" data-titel="${esc(v.titel)}"><button type="button" class="laden">${ICONS.youtube.replace('<svg','<svg class="laden-icon"')}<b>Video abspielen</b><small>Dabei werden Daten an YouTube (Google) übertragen. <a href="impressum.html#datenschutz">Datenschutz</a></small></button></div><div class="titel">${esc(v.titel)}</div></div>`
-      : `<div class="${cls}"><div class="platzhalter">${ICONS.youtube.replace('<svg','<svg class="yt-icon"')}<b>Platzhalter: ${esc(v.titel)}</b><small>YouTube-Link in <code>inhalt.js</code> eintragen</small></div><div class="titel">${esc(v.titel)}</div></div>`;
+      : `<div class="${cls}"><div class="platzhalter">${ICONS.youtube.replace('<svg','<svg class="yt-icon"')}<b>${esc(v.titel)}</b><small>Video folgt in Kürze</small></div><div class="titel">${esc(v.titel)}</div></div>`;
   }).join('');
   if (I.liveClip && I.liveClip.datei) {
     vHtml += `<div class="video"><div class="rahmen"><video src="${esc(I.liveClip.datei)}#t=0.5" controls preload="metadata" playsinline></video></div><div class="titel">${esc(I.liveClip.titel||'Live-Clip')}</div></div>`;

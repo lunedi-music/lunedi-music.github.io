@@ -118,11 +118,11 @@
     var hinweis = { name: 'Name der verantwortlichen Person', strasse: 'Straße und Hausnummer', ort: 'PLZ und Ort' };
     document.querySelectorAll('[data-feld]').forEach(function (el) {
       var k = el.getAttribute('data-feld'), w = (imp[k] || '').trim();
-      if (w) el.textContent = w; else { el.textContent = '[' + hinweis[k] + ' – in inhalt.js eintragen]'; el.className = 'fehlt'; }
+      if (w) el.textContent = w; else { el.textContent = '[' + hinweis[k] + ']'; el.className = 'fehlt'; }
     });
     document.querySelectorAll('[data-kontakt]').forEach(function (el) {
       var k = el.getAttribute('data-kontakt'), w = (kon[k] || '').trim();
-      if (!w) { el.textContent = '[in inhalt.js eintragen]'; el.className = 'fehlt'; return; }
+      if (!w) { el.textContent = '[' + (k === 'email' ? 'E-Mail' : 'Telefon') + ']'; el.className = 'fehlt'; return; }
       var a = document.createElement('a');
       a.href = k === 'email' ? 'mailto:' + w : 'tel:' + w.replace(/[^\d+]/g, '').replace(/^0/, '+49');
       a.textContent = w;
