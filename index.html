@@ -107,7 +107,9 @@
   .player iframe{width:100%;height:380px;border:0;border-radius:var(--radius)}
   .player .platzhalter{height:380px}
   /* Externe Medien: Platzhalter bis zur Zustimmung + Hinweis-Leiste */
-  .extern{width:100%;height:100%}
+  .extern-sp{width:100%}
+  .rahmen.extern>button.laden{position:absolute;inset:0}
+  .rahmen.extern{position:relative}
   .extern-sp{height:380px;border-radius:var(--radius);overflow:hidden}
   .extern iframe{width:100%;height:100%;border:0;display:block}
   button.laden{width:100%;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:20px;border:0;cursor:pointer;text-align:center;font:inherit;color:#fff;
@@ -143,7 +145,7 @@
 
   /* ---------- Videos ---------- */
   /* Eine Leiste nebeneinander, seitwärts wischen/scrollen (mit Einrasten) */
-  .videos{display:flex;gap:22px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;overscroll-behavior-x:contain;padding-bottom:14px;scrollbar-width:thin;scrollbar-color:var(--pink) rgba(255,255,255,.12)}
+  .videos{display:flex;gap:22px;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scroll-behavior:smooth;overscroll-behavior-x:contain;padding-bottom:14px;scrollbar-width:thin;scrollbar-color:var(--pink) rgba(255,255,255,.12)}
   .videos::-webkit-scrollbar{height:6px}
   .videos::-webkit-scrollbar-track{background:rgba(255,255,255,.12);border-radius:3px}
   .videos::-webkit-scrollbar-thumb{background:var(--pink);border-radius:3px}
@@ -790,7 +792,7 @@
     const id = ytId(v.link);
     const cls = (v.format || id ? istHoch(v) : meistHoch) ? 'video hoch' : 'video';
     return id
-      ? `<div class="${cls}"><div class="rahmen extern" data-src="https://www.youtube-nocookie.com/embed/${id}" data-titel="${esc(v.titel)}"><button type="button" class="laden">${ICONS.youtube.replace('<svg','<svg class="laden-icon"')}<b>Videos anzeigen</b><small>Dabei werden Daten an YouTube (Google) übertragen. <a href="impressum.html#datenschutz">Datenschutz</a></small></button></div><div class="titel">${esc(v.titel)}</div></div>`
+      ? `<div class="${cls}"><div class="rahmen extern" data-src="https://www.youtube-nocookie.com/embed/${id}" data-titel="${esc(v.titel)}"><button type="button" class="laden">${ICONS.youtube.replace('<svg','<svg class="laden-icon"')}<b>Video abspielen</b><small>Dabei werden Daten an YouTube (Google) übertragen. <a href="impressum.html#datenschutz">Datenschutz</a></small></button></div><div class="titel">${esc(v.titel)}</div></div>`
       : `<div class="${cls}"><div class="platzhalter">${ICONS.youtube.replace('<svg','<svg class="yt-icon"')}<b>Platzhalter: ${esc(v.titel)}</b><small>YouTube-Link in <code>inhalt.js</code> eintragen</small></div><div class="titel">${esc(v.titel)}</div></div>`;
   }).join('');
   if (I.liveClip && I.liveClip.datei) {
@@ -803,12 +805,12 @@
     const KEY = 'lunediMedien';
     const lesen = () => { try { return localStorage.getItem(KEY); } catch (e) { return null; } };
     const merken = w => { try { localStorage.setItem(KEY, w); } catch (e) {} };
-    const freigeben = () => {
-      document.querySelectorAll('.extern[data-src]').forEach(el => {
-        el.innerHTML = `<iframe src="${el.dataset.src}" title="${esc(el.dataset.titel || '')}" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; fullscreen" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen loading="lazy"></iframe>`;
-        el.removeAttribute('data-src');
-      });
+    const laden = (el, auto) => {
+      const src = el.dataset.src + (auto && /youtube/.test(el.dataset.src) ? '?autoplay=1' : '');
+      el.innerHTML = `<iframe src="${src}" title="${esc(el.dataset.titel || '')}" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; fullscreen" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen loading="lazy"></iframe>`;
+      el.removeAttribute('data-src');
     };
+    const freigeben = () => document.querySelectorAll('.extern[data-src]').forEach(el => laden(el));
     const leiste = document.createElement('div');
     leiste.className = 'medien-leiste';
     leiste.setAttribute('role', 'dialog');
@@ -820,10 +822,10 @@
     const ja = () => { merken('ja'); freigeben(); zeigen(false); };
     leiste.querySelector('.m-ja').onclick = ja;
     leiste.querySelector('.m-nein').onclick = () => { merken('nein'); zeigen(false); };
-    // Klick auf einen Platzhalter = Zustimmung für alle externen Medien
+    // Klick auf einen Platzhalter lädt nur genau dieses Video bzw. den Player ("Erlauben" lädt alles)
     document.addEventListener('click', e => {
       const b = e.target.closest('.extern button.laden');
-      if (b && !e.target.closest('a')) ja();
+      if (b && !e.target.closest('a')) laden(b.closest('.extern'), true);
     });
     const einst = $('#medien-einstellungen');
     if (einst) einst.onclick = e => { e.preventDefault(); zeigen(true); };
