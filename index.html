@@ -59,12 +59,24 @@
   section.hell{background:#fff}
   section.blau{background:var(--blau);color:#fff}
   section.nacht{background:var(--tief);color:#fff}
-  section.gig{padding:56px 0;color:#fff;background:linear-gradient(120deg,var(--blau) 0%,var(--pink) 100%)}
-  .gig .wrap{display:flex;align-items:center;justify-content:space-between;gap:24px 40px;flex-wrap:wrap}
+  section.gig{padding:84px 0;color:#fff;background:linear-gradient(120deg,var(--blau) 0%,var(--pink) 100%)}
+  .gig .wrap{display:flex;align-items:center;justify-content:space-between;gap:32px 48px;flex-wrap:wrap}
   .gig .kicker{color:var(--orange)}
+  .gig h2{font-size:clamp(2.4rem,5vw,3.6rem)}
   .gig h2::after{background:var(--orange)}
-  .gig-text p:not(.kicker){margin-top:14px;color:rgba(255,255,255,.85)}
-  .gig .knopf{font-size:1rem;padding:15px 28px;box-shadow:0 8px 24px rgba(21,17,64,.3)}
+  .gig-text p:not(.kicker){margin-top:16px;font-size:1.08rem;color:rgba(255,255,255,.88)}
+  .gig-text #gig-info b{color:#fff}
+  .gig-rechts{display:flex;flex-direction:column;align-items:flex-end;gap:22px}
+  .gig [hidden]{display:none!important}
+  .countdown{display:flex;gap:12px}
+  .countdown div{min-width:84px;padding:14px 10px 12px;border-radius:14px;background:rgba(21,17,64,.35);border:1px solid rgba(255,255,255,.18);text-align:center}
+  .countdown b{display:block;font-size:2.3rem;line-height:1;font-variant-numeric:tabular-nums;font-weight:800}
+  .countdown span{display:block;margin-top:6px;font-size:.7rem;letter-spacing:.18em;text-transform:uppercase;color:var(--orange);font-weight:700}
+  .gig-status{font-size:1.5rem;font-weight:800;margin:0}
+  .gig .knopf{font-size:1.05rem;padding:16px 30px;box-shadow:0 8px 24px rgba(21,17,64,.3)}
+  @media (max-width:860px){.gig-rechts{align-items:flex-start;width:100%}}
+  @media (max-width:480px){.countdown{gap:8px;width:100%}.countdown div{flex:1;min-width:0;padding:12px 4px 10px}.countdown b{font-size:1.75rem}.countdown span{font-size:.6rem;letter-spacing:.1em}}
+  @media (max-width:1100px){nav .links{gap:12px}nav .links a{font-size:.74rem;letter-spacing:.05em}}
   .kicker{font-size:.78rem;letter-spacing:.24em;text-transform:uppercase;font-weight:700;color:var(--pink);margin-bottom:8px}
   .blau .kicker{color:var(--orange)}
   .nacht .kicker{color:var(--rosa)}
@@ -416,6 +428,7 @@
     <div class="links">
       <a href="#blick">Auf einen Blick</a>
       <a href="#musik">Musik</a>
+      <a href="#gig">Nächster Gig</a>
       <a href="#videos">Videos</a>
       <a href="#bio">Über uns</a>
       <a href="#live">Live</a>
@@ -434,6 +447,7 @@
     <p class="claim">Indie / Pop-Rock <span>·</span> aus Würzburg</p>
     <div class="knoepfe">
       <a class="knopf voll" href="#musik">▶ Reinhören</a>
+      <a class="knopf rand" href="#gig">Nächster Gig</a>
       <a class="knopf rand" href="#videos">Videos</a>
       <a class="knopf rand" href="downloads/Lunedi_Tech_Rider.pdf" target="_blank">Tech Rider (PDF)</a>
       <a class="knopf rand" href="#kontakt">Booking anfragen</a>
@@ -477,14 +491,23 @@
 </section>
 
 <!-- ================= NÄCHSTER GIG ================= -->
-<section class="gig nur-web" id="gig" hidden>
+<section class="gig nur-web" id="gig">
   <div class="wrap">
     <div class="gig-text">
       <p class="kicker">Live erleben</p>
       <h2>Nächster Gig</h2>
-      <p>Datum, Location und Tickets – immer aktuell.</p>
+      <p id="gig-info">Datum, Location und Tickets – immer aktuell.</p>
     </div>
-    <a class="knopf voll" id="gig-link" href="#" target="_blank" rel="noopener">Zum nächsten Gig →</a>
+    <div class="gig-rechts">
+      <div class="countdown" id="countdown" hidden>
+        <div><b id="cd-t">0</b><span>Tage</span></div>
+        <div><b id="cd-s">00</b><span>Std</span></div>
+        <div><b id="cd-m">00</b><span>Min</span></div>
+        <div><b id="cd-x">00</b><span>Sek</span></div>
+      </div>
+      <p class="gig-status" id="gig-status" hidden></p>
+      <a class="knopf voll" id="gig-link" href="#" target="_blank" rel="noopener" hidden>Zum nächsten Gig →</a>
+    </div>
   </div>
 </section>
 
@@ -613,6 +636,7 @@
 <div class="lb" id="lb"><img alt=""></div>
 
 <script src="inhalt.js"></script>
+<script src="naechster-gig.js"></script>
 <script src="techrider.js"></script>
 <script>
 (function(){
@@ -658,11 +682,46 @@
   }
   $('#fakt-technik').textContent = `${(T.inputs || []).length} Kanäle · Soundcheck ${String(T.soundcheck || '').replace('Minuten', 'Min.')}`;
 
-  // --- Nächster Gig (fester Linktree-Kurzlink) ---
-  if (I.naechsterGig) {
-    document.getElementById('gig-link').href = I.naechsterGig;
-    document.getElementById('gig').hidden = false;
-  }
+  // --- Nächster Gig: fester Linktree-Kurzlink + Countdown aus naechster-gig.js ---
+  (function () {
+    const G = (typeof NAECHSTER_GIG !== 'undefined' && NAECHSTER_GIG) || {};
+    const knopf = document.getElementById('gig-link'), info = document.getElementById('gig-info');
+    const cd = document.getElementById('countdown'), status = document.getElementById('gig-status');
+    if (I.naechsterGig) { knopf.href = I.naechsterGig; knopf.hidden = false; }
+    // "TT.MM.JJJJ HH:MM" als deutsche Zeit (Europe/Berlin) lesen, egal wo man die Seite öffnet
+    const m = String(G.datum || '').trim().match(/^(\d{1,2})\.(\d{1,2})\.(\d{4})(?:\s+(\d{1,2})[:.](\d{2}))?/);
+    let start = null;
+    if (m) {
+      const utc = Date.UTC(+m[3], +m[2] - 1, +m[1], +(m[4] || 20), +(m[5] || 0));
+      const d = new Date(utc), tz = s => new Date(d.toLocaleString('en-US', { timeZone: s }));
+      start = utc - (tz('Europe/Berlin') - tz('UTC'));
+    }
+    const ort = String(G.ort || '').trim();
+    const zwei = n => String(n).padStart(2, '0');
+    const zeigen = (text) => { cd.hidden = true; status.hidden = false; status.textContent = text; };
+    if (start) {
+      const wann = new Date(start).toLocaleString('de-DE', { timeZone: 'Europe/Berlin', weekday: 'long', day: 'numeric', month: 'long', year: 'numeric', hour: '2-digit', minute: '2-digit' });
+      info.innerHTML = '<b>' + esc(wann) + ' Uhr</b>' + (ort ? ' · ' + esc(ort) : '') + '<br>Alle Infos &amp; Tickets über den Button.';
+    }
+    const tick = () => {
+      const jetzt = Date.now();
+      if (!start || jetzt > start + 6 * 3600e3) {
+        zeigen('Neue Termine folgen bald!');
+        info.textContent = 'Gerade steht kein Termin fest – schau bald wieder vorbei oder folg uns auf Instagram.';
+        knopf.textContent = 'Zu unserem Linktree →';
+        return false;
+      }
+      if (jetzt >= start) { zeigen('Heute live! 🎸'); return true; }
+      let s = Math.floor((start - jetzt) / 1000);
+      cd.hidden = false; status.hidden = true;
+      document.getElementById('cd-t').textContent = Math.floor(s / 86400);
+      document.getElementById('cd-s').textContent = zwei(Math.floor(s % 86400 / 3600));
+      document.getElementById('cd-m').textContent = zwei(Math.floor(s % 3600 / 60));
+      document.getElementById('cd-x').textContent = zwei(s % 60);
+      return true;
+    };
+    if (tick()) { const t = setInterval(() => { if (!tick()) clearInterval(t); }, 1000); }
+  })();
 
   // --- Spotify-Player ---
   const sp = (I.spotify || '').match(/open\.spotify\.com\/(?:intl-\w+\/)?(artist|album|track|playlist)\/([A-Za-z0-9]+)/);
