@@ -30,6 +30,11 @@ const INHALT = {
     linktree:    "https://linktr.ee/lunedi.band",
   },
 
+  // ---------- NÄCHSTER GIG ----------
+  // Fester Linktree-Kurzlink: Das Ziel wird nur in Linktree geändert, hier bleibt der Link immer gleich.
+  // Leer lassen ("") = der Bereich "Nächster Gig" wird ausgeblendet.
+  naechsterGig: "https://tr.ee/EA97fD0pkg",
+
   // ---------- VIDEOS ----------
   // Einfach den normalen YouTube-Link einfügen
   // (youtube.com/watch?v=..., youtu.be/..., oder Shorts – alles geht).

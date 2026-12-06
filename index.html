@@ -59,6 +59,12 @@
   section.hell{background:#fff}
   section.blau{background:var(--blau);color:#fff}
   section.nacht{background:var(--tief);color:#fff}
+  section.gig{padding:56px 0;color:#fff;background:linear-gradient(120deg,var(--blau) 0%,var(--pink) 100%)}
+  .gig .wrap{display:flex;align-items:center;justify-content:space-between;gap:24px 40px;flex-wrap:wrap}
+  .gig .kicker{color:var(--orange)}
+  .gig h2::after{background:var(--orange)}
+  .gig-text p:not(.kicker){margin-top:14px;color:rgba(255,255,255,.85)}
+  .gig .knopf{font-size:1rem;padding:15px 28px;box-shadow:0 8px 24px rgba(21,17,64,.3)}
   .kicker{font-size:.78rem;letter-spacing:.24em;text-transform:uppercase;font-weight:700;color:var(--pink);margin-bottom:8px}
   .blau .kicker{color:var(--orange)}
   .nacht .kicker{color:var(--rosa)}
@@ -470,6 +476,18 @@
   </div>
 </section>
 
+<!-- ================= NÄCHSTER GIG ================= -->
+<section class="gig nur-web" id="gig" hidden>
+  <div class="wrap">
+    <div class="gig-text">
+      <p class="kicker">Live erleben</p>
+      <h2>Nächster Gig</h2>
+      <p>Datum, Location und Tickets – immer aktuell.</p>
+    </div>
+    <a class="knopf voll" id="gig-link" href="#" target="_blank" rel="noopener">Zum nächsten Gig →</a>
+  </div>
+</section>
+
 <!-- ================= VIDEOS ================= -->
 <section class="nacht" id="videos">
   <div class="wrap">
@@ -639,6 +657,12 @@
     $('#tr-notes').innerHTML = TR.notizen(T);
   }
   $('#fakt-technik').textContent = `${(T.inputs || []).length} Kanäle · Soundcheck ${String(T.soundcheck || '').replace('Minuten', 'Min.')}`;
+
+  // --- Nächster Gig (fester Linktree-Kurzlink) ---
+  if (I.naechsterGig) {
+    document.getElementById('gig-link').href = I.naechsterGig;
+    document.getElementById('gig').hidden = false;
+  }
 
   // --- Spotify-Player ---
   const sp = (I.spotify || '').match(/open\.spotify\.com\/(?:intl-\w+\/)?(artist|album|track|playlist)\/([A-Za-z0-9]+)/);
