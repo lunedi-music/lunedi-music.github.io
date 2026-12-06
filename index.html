@@ -706,9 +706,10 @@
     const tick = () => {
       const jetzt = Date.now();
       if (!start || jetzt > start + 6 * 3600e3) {
-        zeigen('Neue Termine folgen bald!');
-        info.textContent = 'Gerade steht kein Termin fest – schau bald wieder vorbei oder folg uns auf Instagram.';
-        knopf.textContent = 'Zu unserem Linktree →';
+        // kein Termin: Uhr bleibt sichtbar und steht auf 0
+        cd.hidden = false; status.hidden = true;
+        ['cd-t', 'cd-s', 'cd-m', 'cd-x'].forEach((id, n) => { document.getElementById(id).textContent = n ? '00' : '0'; });
+        info.textContent = 'Neue Termine folgen bald – schau wieder vorbei oder folg uns auf Instagram.';
         return false;
       }
       if (jetzt >= start) { zeigen('Heute live! 🎸'); return true; }
