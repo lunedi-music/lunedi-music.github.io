@@ -33,6 +33,8 @@
   .stand{margin-top:34px;color:var(--grau);font-size:.85rem}
   footer{background:var(--tief);color:rgba(255,255,255,.55);font-size:.8rem;padding:26px 0;text-align:center}
   footer a{color:inherit}
+  .m-zurueck{font:inherit;font-weight:700;font-size:.88rem;padding:6px 14px;border-radius:999px;border:2px solid var(--pink);background:#fff;color:var(--pink);cursor:pointer}
+  #medien-status{color:var(--grau);font-size:.88rem}
 </style>
 </head>
 <body>
@@ -71,8 +73,8 @@
 
     <h2>2. Das Wichtigste in Kürze</h2>
     <ul>
-      <li>Wir setzen <b>keine Cookies</b> und verwenden <b>keine Analyse- oder Tracking-Tools</b>.</li>
-      <li>YouTube-Videos und der Spotify-Player werden <b>erst geladen, wenn du darauf klickst</b>. Vorher werden keine Daten an diese Dienste übertragen.</li>
+      <li>Wir selbst setzen <b>keine Cookies</b> und verwenden <b>keine Analyse- oder Tracking-Tools</b>.</li>
+      <li>YouTube-Videos und der Spotify-Player werden <b>erst geladen, wenn du zustimmst</b> (Hinweis-Leiste unten auf der Seite oder Klick auf einen Video-/Player-Platzhalter). Vorher werden keine Daten an diese Dienste übertragen.</li>
       <li>Schriften und Bilder liegen auf unserem eigenen Webspace; es werden keine externen Schriftarten (z. B. Google Fonts) geladen.</li>
     </ul>
 
@@ -81,15 +83,15 @@
     <p>Rechtsgrundlage ist Art. 6 Abs. 1 lit. f DSGVO (berechtigtes Interesse an einer sicheren und zuverlässigen Bereitstellung der Webseite). Eine Übermittlung in die USA ist möglich; sie erfolgt auf Grundlage des EU-US Data Privacy Framework bzw. der EU-Standardvertragsklauseln. Weitere Informationen: <a href="https://docs.github.com/de/site-policy/privacy-policies/github-general-privacy-statement" target="_blank" rel="noopener">Datenschutzerklärung von GitHub</a>.</p>
 
     <h2>4. Speicherung im Browser</h2>
-    <p>Damit die Start-Animation nur einmal pro Besuch abläuft, speichert die Seite im Sitzungsspeicher deines Browsers (sessionStorage) einen kurzen Vermerk. Dieser enthält keine personenbezogenen Daten, wird nicht an uns übertragen und beim Schließen des Browser-Tabs automatisch gelöscht.</p>
+    <p>Damit die Start-Animation nur einmal pro Besuch abläuft, speichert die Seite im Sitzungsspeicher deines Browsers (sessionStorage) einen kurzen Vermerk, der beim Schließen des Browser-Tabs automatisch gelöscht wird. Außerdem merkt sich die Seite im lokalen Speicher deines Browsers (localStorage), ob du dem Laden externer Medien zugestimmt hast, damit wir nicht bei jedem Besuch erneut fragen. Beide Einträge enthalten keine personenbezogenen Daten und werden nicht an uns übertragen. Rechtsgrundlage ist § 25 Abs. 2 Nr. 2 TDDDG (technisch erforderlich bzw. von dir gewünscht).</p>
 
-    <h2>5. YouTube-Videos (erst nach Klick)</h2>
-    <p>Wir binden Videos von YouTube ein, einem Dienst der Google Ireland Limited, Gordon House, Barrow Street, Dublin 4, Irland. Wir nutzen dabei den erweiterten Datenschutzmodus (youtube-nocookie.com). Das Video wird erst geladen, wenn du auf „Video abspielen“ klickst. Erst dann wird eine Verbindung zu YouTube/Google hergestellt; dabei werden u. a. deine IP-Adresse und Informationen über die besuchte Seite übertragen, und YouTube kann Cookies oder ähnliche Technologien einsetzen. Eine Übermittlung in die USA ist möglich (EU-US Data Privacy Framework).</p>
-    <p>Rechtsgrundlage ist deine Einwilligung durch den Klick (Art. 6 Abs. 1 lit. a DSGVO, § 25 Abs. 1 TDDDG). Weitere Informationen: <a href="https://policies.google.com/privacy?hl=de" target="_blank" rel="noopener">Datenschutzerklärung von Google</a>.</p>
+    <h2>5. YouTube-Videos</h2>
+    <p>Wir binden Videos von YouTube ein, einem Dienst der Google Ireland Limited, Gordon House, Barrow Street, Dublin 4, Irland. Wir nutzen dabei den erweiterten Datenschutzmodus (youtube-nocookie.com). Die Videos werden erst geladen, nachdem du dem Laden externer Medien zugestimmt hast. Dann wird eine Verbindung zu YouTube/Google hergestellt; dabei werden u. a. deine IP-Adresse und Informationen über die besuchte Seite übertragen, und YouTube kann Cookies oder ähnliche Technologien einsetzen. Eine Übermittlung in die USA ist möglich (EU-US Data Privacy Framework).</p>
+    <p>Rechtsgrundlage ist deine Einwilligung (Art. 6 Abs. 1 lit. a DSGVO, § 25 Abs. 1 TDDDG). Weitere Informationen: <a href="https://policies.google.com/privacy?hl=de" target="_blank" rel="noopener">Datenschutzerklärung von Google</a>.</p>
 
-    <h2>6. Spotify-Player (erst nach Klick)</h2>
-    <p>Wir binden einen Player von Spotify ein, einem Dienst der Spotify AB, Regeringsgatan 19, 111 53 Stockholm, Schweden. Der Player wird erst geladen, wenn du auf „Spotify-Player laden“ klickst. Dann wird eine Verbindung zu Spotify hergestellt; dabei werden u. a. deine IP-Adresse übertragen und Cookies gesetzt. Bist du bei Spotify eingeloggt, kann Spotify den Besuch deinem Konto zuordnen.</p>
-    <p>Rechtsgrundlage ist deine Einwilligung durch den Klick (Art. 6 Abs. 1 lit. a DSGVO, § 25 Abs. 1 TDDDG). Weitere Informationen: <a href="https://www.spotify.com/de/legal/privacy-policy/" target="_blank" rel="noopener">Datenschutzerklärung von Spotify</a>.</p>
+    <h2>6. Spotify-Player</h2>
+    <p>Wir binden einen Player von Spotify ein, einem Dienst der Spotify AB, Regeringsgatan 19, 111 53 Stockholm, Schweden. Der Player wird erst geladen, nachdem du dem Laden externer Medien zugestimmt hast. Dann wird eine Verbindung zu Spotify hergestellt; dabei werden u. a. deine IP-Adresse übertragen, und Spotify kann Cookies setzen. Bist du bei Spotify eingeloggt, kann Spotify den Besuch deinem Konto zuordnen.</p>
+    <p>Rechtsgrundlage ist deine Einwilligung (Art. 6 Abs. 1 lit. a DSGVO, § 25 Abs. 1 TDDDG). Weitere Informationen: <a href="https://www.spotify.com/de/legal/privacy-policy/" target="_blank" rel="noopener">Datenschutzerklärung von Spotify</a>.</p>
 
     <h2>7. Links zu anderen Diensten</h2>
     <p>Links zu Streaming-Diensten, Instagram, Linktree, Veranstaltern usw. sind normale Links. Erst wenn du einen solchen Link anklickst, verlässt du unsere Seite; dann gilt die Datenschutzerklärung des jeweiligen Anbieters.</p>
@@ -98,7 +100,7 @@
     <p>Wenn du uns per E-Mail oder Telefon kontaktierst (z. B. für eine Booking-Anfrage), verarbeiten wir deine Angaben, um deine Anfrage zu beantworten. Rechtsgrundlage ist Art. 6 Abs. 1 lit. b DSGVO (Anbahnung eines Vertrags) bzw. Art. 6 Abs. 1 lit. f DSGVO (berechtigtes Interesse an der Beantwortung). Wir löschen die Daten, sobald sie nicht mehr benötigt werden und keine gesetzlichen Aufbewahrungspflichten bestehen.</p>
 
     <h2>9. Deine Rechte</h2>
-    <p>Du hast das Recht auf Auskunft (Art. 15 DSGVO), Berichtigung (Art. 16), Löschung (Art. 17), Einschränkung der Verarbeitung (Art. 18), Datenübertragbarkeit (Art. 20) und Widerspruch (Art. 21). Eine erteilte Einwilligung kannst du jederzeit mit Wirkung für die Zukunft widerrufen (Art. 7 Abs. 3 DSGVO), z. B. indem du die Seite neu lädst. Die Videos und der Player werden dann erst wieder nach einem erneuten Klick geladen.</p>
+    <p>Du hast das Recht auf Auskunft (Art. 15 DSGVO), Berichtigung (Art. 16), Löschung (Art. 17), Einschränkung der Verarbeitung (Art. 18), Datenübertragbarkeit (Art. 20) und Widerspruch (Art. 21). Deine Einwilligung zum Laden externer Medien kannst du jederzeit mit Wirkung für die Zukunft widerrufen (Art. 7 Abs. 3 DSGVO): <button type="button" id="medien-zurueck" class="m-zurueck">Einwilligung widerrufen</button> <span id="medien-status"></span></p>
     <p>Außerdem kannst du dich bei einer Datenschutz-Aufsichtsbehörde beschweren, z. B. beim Bayerischen Landesamt für Datenschutzaufsicht (BayLDA), Promenade 18, 91522 Ansbach.</p>
 
     <p class="stand">Stand: Dezember 2026</p>
@@ -126,6 +128,11 @@
       a.textContent = w;
       el.appendChild(a);
     });
+    // Einwilligung für externe Medien (YouTube/Spotify) widerrufen
+    var st = document.getElementById('medien-status'), lies = function () { try { return localStorage.getItem('lunediMedien'); } catch (e) { return null; } };
+    var zeig = function () { var w = lies(); st.textContent = w === 'ja' ? '(aktuell: erlaubt)' : w === 'nein' ? '(aktuell: nicht erlaubt)' : '(aktuell: noch keine Auswahl)'; };
+    document.getElementById('medien-zurueck').onclick = function () { try { localStorage.setItem('lunediMedien', 'nein'); } catch (e) {} zeig(); };
+    zeig();
     document.getElementById('jahr').textContent = new Date().getFullYear();
   })();
 </script>
