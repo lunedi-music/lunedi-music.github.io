@@ -831,8 +831,16 @@
     if (einst) einst.onclick = e => { e.preventDefault(); zeigen(true); };
     const wahl = lesen();
     if (wahl === 'ja') freigeben();
-    // erst nach dem Intro einblenden
-    else if (wahl !== 'nein') setTimeout(() => zeigen(true), document.documentElement.classList.contains('mit-intro') ? 2600 : 400);
+    // Leiste sofort aktivieren (kein Timer, der in vorgeladenen/Hintergrund-Tabs hängen bleiben kann).
+    // Das Intro liegt darüber; das Hereinfahren wird per CSS-Verzögerung bis nach dem Intro aufgeschoben.
+    else if (wahl !== 'nein') {
+      if (document.documentElement.classList.contains('mit-intro')) {
+        leiste.style.transitionDelay = '2.3s';
+        leiste.addEventListener('transitionend', () => { leiste.style.transitionDelay = ''; }, { once: true });
+      }
+      void leiste.offsetWidth;
+      zeigen(true);
+    }
   })();
   // Pfeile: eine "Seite" weiterscrollen; ausgegraut am Anfang/Ende bzw. ganz weg, wenn alles passt
   (() => {
