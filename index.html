@@ -880,7 +880,7 @@
   let dl = gefuellt.map(k => `<div><b>${NAMEN[k]}:</b> ${esc(kurz(L[k]))}</div>`);
   // Videos im PDF nur als ein Verweis (einzeln aufgelistet würde die Mappe zu lang)
   const vAnz = (I.videos||[]).filter(v => ytId(v.link)).length;
-  if (vAnz) dl.push(`<div><b>Videos (${vAnz} Live-Clips):</b> lunedi-music.github.io/#videos</div>`);
+  if (vAnz) dl.push(`<div><b>Videos (${vAnz} Live-Clips):</b> lunedi-music.de/#videos</div>`);
   $('#drucklinks').innerHTML = dl.join('');
 
   $('#jahr').textContent = new Date().getFullYear();
