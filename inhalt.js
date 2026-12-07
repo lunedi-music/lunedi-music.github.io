@@ -69,9 +69,9 @@ const INHALT = {
   // Verantwortliche Person und eine Anschrift, unter der Post zugestellt werden kann (kein Postfach).
   // E-Mail und Telefon kommen automatisch aus "kontakt" (unten).
   impressum: {
-    name:      "",   // z. B. "Max Mustermann"
-    strasse:   "",   // z. B. "Musterstraße 1"
-    ort:       "",   // z. B. "97070 Würzburg"
+    name:      "Timo Rüttiger",   // z. B. "Max Mustermann"
+    strasse:   "Semmelstraße 67",   // z. B. "Musterstraße 1"
+    ort:       "97070 Würzburg",   // z. B. "97070 Würzburg"
   },
 
   // ---------- KONTAKT ----------
