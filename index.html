@@ -89,9 +89,9 @@
   h3{font-size:1.05rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase;margin-bottom:14px}
 
   /* ---------- Auf einen Blick ---------- */
-  #blick .kopf{align-items:center}
+  #blick .kopf{align-items:center;flex-wrap:nowrap}
   #blick .kopf p{margin-top:18px}
-  .blick-foto{order:2;width:210px;height:auto;border-radius:14px;box-shadow:0 14px 36px rgba(21,17,64,.45);border:3px solid rgba(255,255,255,.9)}
+  .blick-foto{order:2;flex-shrink:0;width:210px;height:auto;border-radius:14px;box-shadow:0 14px 36px rgba(21,17,64,.45);border:3px solid rgba(255,255,255,.9)}
   @media (max-width:640px){#blick .kopf{display:flow-root}#blick .kopf p:not(.kicker){max-width:none}.blick-foto{float:right;width:108px;margin:0 0 12px 16px;border-width:2px;border-radius:10px}}
   .fakten{display:grid;grid-template-columns:repeat(3,1fr);gap:2px;background:rgba(255,255,255,.18);border-radius:var(--radius);overflow:hidden}
   .fakt{background:var(--blau);padding:26px 24px}
